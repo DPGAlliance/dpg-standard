@@ -6,7 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-- Open for community input via pull request. No changes merged yet.
+### Added
+
+- Criterion **A4 — Responsible practices (agentic systems)**, a conditional mandatory criterion for Open AI Systems: agentic accountability and oversight documentation, covering A4.1–A4.5 ([#217](https://github.com/DPGAlliance/dpg-standard/issues/217)).
+- Updated the "Criteria at a glance" table under Responsible Practices → AI Systems to include the agentic accountability statement.
+
+### Changed
+
+- Replaced the "Agentic design considerations: TBD." placeholder under Open AI Systems → Recommended → Interoperability with a reference to A4.
 
 ## [0.1.0] — Draft
 
