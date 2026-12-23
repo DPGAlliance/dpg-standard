@@ -30,7 +30,7 @@ This document is a **supplementary lens** applied on top of the frameworks DPGs 
 | :-- | :-- | :-- | :-- | :-- |
 | **Adoption Readiness** | Mandatory | Governance & maintenance floor | Technical specs + versioning/changelog + API access | Benchmarks + versioning + changelog |
 | **Interoperability** | Mandatory | AI-ready formats & integration points | AI-compatible formats + machine-readable metadata | *(covered by Standard; exchange formats recommended)* |
-| **Responsible Practices** | Mandatory | Documented limitations & failure modes | Minimum-disclosure bias, limitations, de-identification | Safety-testing statement (or explicit absence) |
+| **Responsible Practices** | Mandatory | Documented limitations & failure modes | Minimum-disclosure bias, limitations, de-identification | Safety-testing statement (or explicit absence); agentic accountability statement (A4, conditional) |
 | **Equity & Inclusion** | Recommended | Mid-range hardware; language support; low/no-code; offline/on-prem | Supply-chain disclosure | Hardware disclosure (A2, mandatory); frugal variants; fine-tuning pathway |
 | **Other recommended** | Recommended | Responsible-AI tooling | API access; copyright attestation; synthetic-data flagging; ISO standards | Third-party evaluation; exchange formats; energy/carbon with stated methodology |
 
@@ -111,15 +111,26 @@ Where the criteria below overlap with the DPG Standard or Maturity Model, the re
 | **A1** | **Adoption readiness:** Performance results on public or domain evaluation sets with stated methodology, plus versioned releases with a changelog | Benchmark report + release notes or research paper |
 | **A2** | **Equity & inclusion:** Public disclosure of baseline hardware and system requirements (minimum RAM, CPU/GPU dependency, storage; CPU-only feasibility where applicable) and an intended deployment-context declaration | README or model-card section + e.g. UNICC Frugal AI deployment profiles (ultra-constrained edge → cloud-assisted) |
 | **A3** | **Responsible practices:** Safety-testing / red-teaming documentation | Safety section of the model card |
+| **A4** *(conditional)* | **Responsible practices (agentic systems):** Where the AI system can execute actions with external effect without case-by-case human confirmation, documentation of (a) autonomy scope and human approval gate; (b) override and stop authority; (c) action logging and non-proprietary export; (d) named accountable role and redress channel; and (e) incident reporting and remediation | "Agentic accountability statement" in the README, model card, or a separate short document |
 
-> *Beyond DPG Standard/Maturity:* The Standard for AI systems already requires training-data transparency, open weights, and open code; these are **not re-assessed here**. A1 adds the minimum a downstream user needs to judge fit-for-purpose. A2 is a documentation-only requirement (no benchmarking overhead) that lets low-resource adopters assess deployment feasibility before investing in testing. A3 establishes an honesty floor — explicit disclosure of *absence* is acceptable.
+> *Beyond DPG Standard/Maturity:* The Standard for AI systems already requires training-data transparency, open weights, and open code; these are **not re-assessed here**. A1 adds the minimum a downstream user needs to judge fit-for-purpose. A2 is a documentation-only requirement (no benchmarking overhead) that lets low-resource adopters assess deployment feasibility before investing in testing. A3 establishes an honesty floor — explicit disclosure of *absence* is acceptable. A4 supplies the evidence artifact that the DPG Standard's "oversight and control" checklist item (Indicator 5) currently lacks: a short, checkable statement of an actual oversight mechanism rather than stated intent.
+
+**A4 — conditional applicability.** A4 applies when the AI system can execute actions that change state (in the world or in records) without case-by-case human confirmation — for example, sending or serving notices, opening or changing records, or initiating payments or referrals. If the system cannot, the applicant records "not applicable", mirroring the conditional wording used by the DPG Standard for Indicators 9a–9c.
+
+**Minimum content of the agentic accountability statement** (documentation statements, not measurements):
+
+- **A4.1 Autonomy scope and human approval gate.** The action types the system may execute; the conditions under which human approval is required before execution; and the default behaviour when approval is unavailable (for example, queue the action and do not act).
+- **A4.2 Override and stop authority.** The role or officer with authority to override, suspend or stop the system's actions, and the documented procedure to exercise it.
+- **A4.3 Action logging and traceability.** What is logged for each action (time, actor, inputs, outputs, and decision rationale where available), retention period, access controls, and how the log is exported in a non-proprietary format. Any personal data in logs remains subject to the DPG Standard's privacy requirements (Indicators 7 and 9a).
+- **A4.4 Accountable owner and redress.** The named accountable role for the system (not only a generic contact address), and the channel through which an affected person may request review, correction or appeal.
+- **A4.5 Incident reporting and remediation.** How failures and harmful actions are reported, disclosed and remediated, including where a public incident log (or a statement that none exists) is published.
 
 **Recommended:**
 
 - **Equity & inclusion:** Optimised variants for constrained deployment (quantisation, pruning, distillation; frugal/small-model design); published inference benchmarks on low-resource or commodity hardware. An intended deployment-context declaration (e.g. the UNICC Frugal AI deployment profiles, from ultra-constrained edge to cloud-assisted) is encouraged as a template.
 - **Inclusion & autonomy:** Documented fine-tuning pathway for domain or language adaptation; capability to run fully offline/on-premise.
 - **Responsible practices:** Independent or third-party evaluation results; energy/carbon-per-inference disclosure where a stated, reproducible methodology is used.
-- **Interoperability:** Standard model-exchange formats (e.g. ONNX, safetensors) or open APIs. *(Agentic design considerations: TBD.)*
+- **Interoperability:** Standard model-exchange formats (e.g. ONNX, safetensors) or open APIs. *(Agentic design considerations: see A4.)*
 
 ---
 
